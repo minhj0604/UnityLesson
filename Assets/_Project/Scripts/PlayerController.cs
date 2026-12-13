@@ -1,6 +1,8 @@
-﻿using Unity.VisualScripting;
+﻿using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using static PlayerController;
 
 // 금요일(11/27)까지 완성한 PlayerController
 // = 2회차 완성 코드(이동ㆍ점프ㆍ코요테ㆍ점프 버퍼ㆍFlip) + 미션 1(구르기 첫 버전)
@@ -84,13 +86,11 @@ public class PlayerController : MonoBehaviour
         switch (CurrentState) 
         {
             case PlayerState.Roll:
-                rollTimer -= Time.deltaTime;
-                if (rollTimer <= 0f) ChangeState(PlayerState.Idle);
                 break;
             default:
                 if (rollAction.action.WasPressedThisFrame())
                 {
-                    StartRoll();
+                    StartCoroutine(RollRoutine());
                     break;
                 }
                 HandleJump();
@@ -113,11 +113,6 @@ public class PlayerController : MonoBehaviour
                 rb.linearVelocity = new Vector2(moveInput * moveSpeed, rb.linearVelocity.y);
                 break;
         }
-
-        //if (CurrentState == PlayerState.Roll)
-        //    rb.linearVelocity = new Vector2(rollDirection * rollSpeed, 0f);
-        //else
-        //    rb.linearVelocity = new Vector2(moveInput * moveSpeed, rb.linearVelocity.y);
     }
 
     private void ChangeState(PlayerState newState)
@@ -141,11 +136,20 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    private void StartRoll()
+    private IEnumerator RollRoutine() 
     {
         ChangeState(PlayerState.Roll);
         rollTimer = rollDuration;
         rollDirection = IsFacingRight ? 1f : -1f;
+
+        float elapsed = 0f;
+        while (elapsed < rollDuration)
+        {
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+
+        ChangeState(PlayerState.Idle);
     }
 
     private void HandleJump()
