@@ -40,11 +40,12 @@ public class PlayerController : MonoBehaviour
     private float coyoteTimer;
     private float jumpBufferTimer;
     
-
     private Color defaultColor;
 
     private float rollDirection;   // 1이면 오른쪽, -1이면 왼쪽
     private float lastRollEndTime = -999;
+
+    private bool canAirRoll;
 
     public bool IsGrounded { get; private set; }
     public bool IsFacingRight { get; private set; } = true;
@@ -72,9 +73,11 @@ public class PlayerController : MonoBehaviour
         // 바닥 체크 + 코요테 타이머
         IsGrounded = CheckGround();
         if (IsGrounded)
-            coyoteTimer = coyoteTime;
+        { coyoteTimer = coyoteTime;
+            canAirRoll = true;
+            }
         else
-            coyoteTimer -= Time.deltaTime;
+                coyoteTimer -= Time.deltaTime;
 
         // 점프 버퍼 타이머
         if (jumpAction.action.WasPressedThisFrame())
@@ -138,8 +141,15 @@ public class PlayerController : MonoBehaviour
     {
         // ----- 시작 -----
         ChangeState(PlayerState.Roll);
-        rollDirection = IsFacingRight ? 1f : -1f;
-
+        if (moveInput != 0)
+        {
+            rollDirection = Mathf.Sign(moveInput);
+        }
+        else
+        {
+            rollDirection = IsFacingRight ? 1f : -1f;
+        }
+        if (!IsGrounded) canAirRoll = false;
         SetInvincible(true);
 
         if (rb.linearVelocity.y > 0)
