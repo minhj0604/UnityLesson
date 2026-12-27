@@ -39,7 +39,7 @@ public class PlayerController : MonoBehaviour
     private float moveInput;
     private float coyoteTimer;
     private float jumpBufferTimer;
-    
+
     private Color defaultColor;
 
     private float rollDirection;   // 1이면 오른쪽, -1이면 왼쪽
@@ -73,11 +73,12 @@ public class PlayerController : MonoBehaviour
         // 바닥 체크 + 코요테 타이머
         IsGrounded = CheckGround();
         if (IsGrounded)
-        { coyoteTimer = coyoteTime;
+        {
+            coyoteTimer = coyoteTime;
             canAirRoll = true;
-            }
+        }
         else
-                coyoteTimer -= Time.deltaTime;
+            coyoteTimer -= Time.deltaTime;
 
         // 점프 버퍼 타이머
         if (jumpAction.action.WasPressedThisFrame())
@@ -225,4 +226,6 @@ public class PlayerController : MonoBehaviour
         Gizmos.color = Color.green;
         Gizmos.DrawWireCube(groundCheck.position, groundCheckSize);
     }
+
+
 }

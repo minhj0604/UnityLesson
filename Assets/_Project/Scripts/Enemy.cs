@@ -10,6 +10,9 @@ public abstract class Enemy : MonoBehaviour, IDamageable
     [SerializeField] protected SpriteRenderer spriteRenderer;
     [SerializeField] private float flashTime = 0.1f;
 
+    [Header("АјАн")]
+    [SerializeField] private int contactDamage = 1;
+
     protected int hp;
     private Color defaultColor;
 
@@ -22,6 +25,23 @@ public abstract class Enemy : MonoBehaviour, IDamageable
     private void FixedUpdate()
     {
         Move();
+    }
+
+    private void OnTriggerStay2D(Collider2D other)
+    {
+        if (contactDamage <= 0)
+        {
+            return;
+        }
+        if (!other.CompareTag("Player"))
+        {
+            return;
+        }
+
+        if (other.TryGetComponent(out IDamageable target))
+        {
+            target.TakeDamage(contactDamage);
+        }
     }
 
     protected abstract void Move();
