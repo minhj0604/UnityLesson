@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-public class Scarecrow : Enemy
+public class Dummy : Enemy
 {
     protected override void Move()
     {

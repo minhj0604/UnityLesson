@@ -31,16 +31,11 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private Vector2 groundCheckSize = new Vector2(0.8f, 0.1f);
     [SerializeField] private LayerMask groundLayer;
 
-    [Header("연출")]
-    [SerializeField] private SpriteRenderer spriteRenderer;
-    [SerializeField] private Color invincibleColor = new Color(1f, 1f, 1f, 0.5f);
-
     private Rigidbody2D rb;
+    private PlayerHealth playerHealth;
     private float moveInput;
     private float coyoteTimer;
     private float jumpBufferTimer;
-
-    private Color defaultColor;
 
     private float rollDirection;   // 1이면 오른쪽, -1이면 왼쪽
     private float lastRollEndTime = -999;
@@ -49,13 +44,12 @@ public class PlayerController : MonoBehaviour
 
     public bool IsGrounded { get; private set; }
     public bool IsFacingRight { get; private set; } = true;
-    public bool IsInvincible { get; private set; }
     public PlayerState CurrentState { get; private set; } = PlayerState.Idle;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
-        defaultColor = spriteRenderer.color;
+        playerHealth = GetComponent<PlayerHealth>();
     }
 
     private void OnEnable()
@@ -151,7 +145,7 @@ public class PlayerController : MonoBehaviour
             rollDirection = IsFacingRight ? 1f : -1f;
         }
         if (!IsGrounded) canAirRoll = false;
-        SetInvincible(true);
+        playerHealth.SetInvincible(true);
 
         if (rb.linearVelocity.y > 0)
         {
@@ -166,7 +160,7 @@ public class PlayerController : MonoBehaviour
         }
 
         // ----- 끝 -----
-        SetInvincible(false);
+        playerHealth.SetInvincible(false);
         lastRollEndTime = Time.time;
         ChangeState(IsGrounded ? PlayerState.Idle : PlayerState.Fall);
     }
@@ -212,12 +206,6 @@ public class PlayerController : MonoBehaviour
         Vector3 scale = transform.localScale;
         scale.x *= -1;
         transform.localScale = scale;
-    }
-
-    private void SetInvincible(bool isOn)
-    {
-        IsInvincible = isOn;
-        spriteRenderer.color = isOn ? invincibleColor : defaultColor;
     }
 
     private void OnDrawGizmosSelected()
