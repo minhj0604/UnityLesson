@@ -193,7 +193,18 @@ public class PlayerController : MonoBehaviour
 
     private void DoAttackHit()
     {
-        Debug.Log("공격!");
+        if (attackDamage <= 0) return;
+
+        Collider2D[] hits = Physics2D.OverlapCircleAll(attackPoint.position, attackRadius, enemyLayer);
+        Debug.Log($"공격 범위 안: {hits.Length}개");
+
+        foreach (Collider2D hit in hits)
+        {
+            if (hit.TryGetComponent(out IDamageable target))
+            {
+                target.TakeDamage(attackDamage);
+            }
+        }
     }
 
     private void HandleJump()
@@ -245,6 +256,5 @@ public class PlayerController : MonoBehaviour
         Gizmos.color = Color.green;
         Gizmos.DrawWireCube(groundCheck.position, groundCheckSize);
     }
-
 
 }
