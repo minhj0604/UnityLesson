@@ -33,9 +33,9 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 
     public void TakeDamage(int damage)
     {
-        if (isHitInvincible) return;
+        if (isHitInvincible || IsInvincible) return;
         if (Hp <= 0) return;
-
+       
         Hp -= damage;
         Debug.Log($"플레이어 맞음: -{damage}, 남은 HP {Hp}");
 
@@ -54,7 +54,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         spriteRenderer.color = Color.red;
 
         yield return new WaitForSeconds(flashTime);
-        spriteRenderer.color = defaultColor;
+        spriteRenderer.color = IsInvincible ? invincibleColor : defaultColor;
 
         yield return new WaitForSeconds(hitInvincibleTime);
 
