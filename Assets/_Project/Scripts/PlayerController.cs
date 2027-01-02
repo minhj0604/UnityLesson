@@ -138,7 +138,7 @@ public class PlayerController : MonoBehaviour
     private void ChangeState(PlayerState newState)
     {
         if (CurrentState == newState) return;
-        Debug.Log($"상태 변경: {CurrentState} → {newState}");
+        //Debug.Log($"상태 변경: {CurrentState} → {newState}");
         CurrentState = newState;
     }
 

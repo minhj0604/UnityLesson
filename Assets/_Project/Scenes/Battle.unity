@@ -414,6 +414,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &919811803
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 919811804}
+  m_Layer: 0
+  m_Name: AttackPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &919811804
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 919811803}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.7, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1409943592}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1055796769
 GameObject:
   m_ObjectHideFlags: 0
@@ -426,8 +457,8 @@ GameObject:
   - component: {fileID: 1055796771}
   - component: {fileID: 1055796770}
   - component: {fileID: 1055796773}
-  m_Layer: 0
-  m_Name: Scarecrow
+  m_Layer: 7
+  m_Name: Dummy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -568,6 +599,7 @@ MonoBehaviour:
   maxHP: 5
   spriteRenderer: {fileID: 1055796771}
   flashTime: 0.1
+  contactDamage: 1
 --- !u!1 &1134073023
 GameObject:
   m_ObjectHideFlags: 0
@@ -718,7 +750,7 @@ GameObject:
   - component: {fileID: 1139869356}
   - component: {fileID: 1139869355}
   - component: {fileID: 1139869359}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: PatrolEnemy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -887,6 +919,7 @@ MonoBehaviour:
   maxHP: 5
   spriteRenderer: {fileID: 1139869357}
   flashTime: 0.1
+  contactDamage: 1
   moveSpeed: 2
   patrolDistance: 3
 --- !u!1 &1231128391
@@ -1039,6 +1072,7 @@ GameObject:
   - component: {fileID: 1409943588}
   - component: {fileID: 1409943594}
   - component: {fileID: 1409943593}
+  - component: {fileID: 1409943595}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -1124,6 +1158,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 670673368}
+  - {fileID: 919811804}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1409943593
@@ -1141,6 +1176,7 @@ MonoBehaviour:
   moveAction: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   jumpAction: {fileID: -2099379676528639254, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   rollAction: {fileID: -4595794334471602113, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  attackAction: {fileID: 1120369429361536294, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   moveSpeed: 8
   jumpForce: 14
   jumpCutMultiplier: 0.5
@@ -1149,13 +1185,18 @@ MonoBehaviour:
   rollSpeed: 19.4
   rollDuration: 0.25
   rollCooldown: 0.4
+  attackPoint: {fileID: 919811804}
+  attackRadius: 0.6
+  enemyLayer:
+    serializedVersion: 2
+    m_Bits: 128
+  attackDamage: 1
+  attackDuration: 0.3
   groundCheck: {fileID: 670673368}
   groundCheckSize: {x: 0.8, y: 0.1}
   groundLayer:
     serializedVersion: 2
     m_Bits: 64
-  spriteRenderer: {fileID: 1409943594}
-  invincibleColor: {r: 1, g: 1, b: 1, a: 0.5}
 --- !u!212 &1409943594
 SpriteRenderer:
   serializedVersion: 2
@@ -1215,6 +1256,22 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &1409943595
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1409943587}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87ec39a9dfbd6f74fbbff6e32d9e32ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
+  maxHP: 5
+  hitInvincibleTime: 0.5
+  spriteRenderer: {fileID: 1409943594}
+  invincibleColor: {r: 1, g: 1, b: 1, a: 0.5}
 --- !u!1 &1700496243
 GameObject:
   m_ObjectHideFlags: 0
